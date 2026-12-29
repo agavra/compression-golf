@@ -3,6 +3,8 @@ use std::error::Error;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 
+#[path = "WangYihao-Nik.rs"]
+mod wang_yihao;
 mod agavra;
 mod codec;
 mod cometkim;
@@ -213,6 +215,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         (Box::new(YimingQiaoCodec::new()), &sorted_events),
         (Box::new(CometkimCodec::new()), &events),
         (Box::new(LifthrasiirCodec::new()), &sorted_events),
+        (Box::new(wang_yihao::WangCodec::new()), &sorted_events),
     ];
 
     for (codec, expected) in codecs {
